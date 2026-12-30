@@ -37,10 +37,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-9 6-9 9 0s5 7 8 1"/><path d="M3 3v18h18"/><circle cx="12" cy="12" r="2.3"/></svg>
         <span>实验三<small>方程的近似解</small></span>
       </a>
-      <a class="nav-link" href="#report" data-nav="report">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
-        <span>实验报告<small>答案 · 使用说明</small></span>
-      </a>
     </nav>
 
     <div class="side-source">
@@ -67,7 +63,6 @@
       <div class="top-label"><span class="tiny-star">✦</span> 数学实验交互平台</div>
       <div class="top-right">
         <span class="top-chip">当前浏览器即可运行</span>
-        <a class="top-link" href="#report">生成报告</a>
       </div>
     </header>
 
@@ -77,15 +72,15 @@
         <div class="hero-copy">
           <div class="eyebrow"><span></span> 工科数学分析 · 数学实验</div>
           <h1>把极限、曲线与方程，<br><em>变成看得见的实验。</em></h1>
-          <p class="hero-lead">依据《数学实验》中的三个实验完整构建。所有例题与实验习题都可以交互求解、动态绘图，并一键生成含答案与使用说明的实验报告。</p>
+          <p class="hero-lead">依据《数学实验》中的三个实验完整构建。所有例题与实验习题都可以交互求解、动态绘图，并查看对应的数值结果与结论。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#exp1">从实验一开始 <span>→</span></a>
-            <a class="btn btn-ghost" href="#report">查看实验报告</a>
+            <a class="btn btn-ghost" href="#experiments">查看三个实验</a>
           </div>
           <div class="hero-meta">
             <span><i class="ok"></i> 无需安装</span>
             <span><i class="ok"></i> 无需联网</span>
-            <span><i class="ok"></i> 支持打印 / 导出</span>
+            <span><i class="ok"></i> 手机 / 电脑均可打开</span>
           </div>
         </div>
 
@@ -184,7 +179,7 @@
           <div class="workflow-item"><span>01</span><b>读题</b><p>对照原题理解实验目的与数列、函数或方程。</p></div>
           <div class="workflow-item"><span>02</span><b>调节</b><p>拖动参数、播放动画，观察图形与数值的变化。</p></div>
           <div class="workflow-item"><span>03</span><b>验证</b><p>用表格、误差和算法迭代验证观察到的规律。</p></div>
-          <div class="workflow-item"><span>04</span><b>成文</b><p>自动汇总习题答案与使用说明，打印或导出报告。</p></div>
+          <div class="workflow-item"><span>04</span><b>总结</b><p>记录观察结果与误差变化，形成自己的实验小结。</p></div>
         </div>
         <div class="pdf-banner">
           <div class="pdf-banner-icon">∑</div>
@@ -1236,43 +1231,6 @@ Newton[4*x^3 - 6*x^2 + 3*x - 2, 1, 2, 10, 10^(-6)]</code></pre></div>
         </div>
       </section>
 
-      <!-- ==================== 实验报告 ==================== -->
-      <section class="page-section report-section" id="report">
-        <div class="section-heading">
-          <div class="eyebrow"><span></span> LAB REPORT</div>
-          <h2>实验报告生成器</h2>
-          <p>自动汇总三个实验的例题结果、六道习题答案与网站使用说明。填写个人信息后，可打印、另存为 PDF，或下载 Word 版。</p>
-        </div>
-
-        <div class="answer-overview">
-          <div><span>1.1</span><b>lim (1+1/n)<sup>n</sup> = e</b><small>重要极限</small></div>
-          <div><span>1.2</span><b>lim y<sub>n</sub> = 2</b><small>递推数列</small></div>
-          <div><span>2.1</span><b>T = 2π/|c|</b><small>振幅不变</small></div>
-          <div><span>2.2</span><b>c ≤ 1：铅直渐近线</b><small>五个参数比较</small></div>
-          <div><span>3.1</span><b>两个根</b><small>−π/4，3π/4</small></div>
-          <div><span>3.2</span><b>x ≈ 1.354977808</b><small>Newton 法</small></div>
-        </div>
-
-        <div class="report-toolbar no-print">
-          <div class="report-fields">
-            <label>姓名<input id="reportName" type="text" placeholder="请填写" autocomplete="name"></label>
-            <label>学号<input id="reportId" type="text" placeholder="请填写" autocomplete="off"></label>
-            <label>班级<input id="reportClass" type="text" placeholder="请填写" autocomplete="off"></label>
-            <label>日期<input id="reportDate" type="date"></label>
-          </div>
-          <div class="report-actions">
-            <button class="btn btn-primary" id="printReport">打印 / 导出 PDF</button>
-            <button class="btn btn-ghost" id="downloadDoc">下载 Word (.doc)</button>
-          </div>
-        </div>
-
-        <div class="report-paper" id="reportPaper">
-          <div id="reportContent">
-            <p class="loading-note">正在生成报告内容…</p>
-          </div>
-        </div>
-        <p class="report-tip no-print">提示：浏览器打印对话框中选择“另存为 PDF”，即可得到排版好的 PDF 报告。Word 文件为可编辑的 .doc 网页格式。</p>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -1289,7 +1247,6 @@ Newton[4*x^3 - 6*x^2 + 3*x - 2, 1, 2, 10, 10^(-6)]</code></pre></div>
   <script src="js/core.js"></script>
   <script src="js/plot.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/report.js"></script>
 </body>
 </html>
 
