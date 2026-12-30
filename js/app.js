@@ -105,7 +105,7 @@
     if (backdrop) backdrop.addEventListener('click', closeNav);
     $$('.nav-link').forEach(a => a.addEventListener('click', closeNav));
 
-    const navIds = ['home', 'exp1', 'exp2', 'exp3', 'report'];
+    const navIds = ['home', 'exp1', 'exp2', 'exp3'];
     let ticking = false;
     function updateNav() {
       let current = 'home';
