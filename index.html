@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工科数学分析三个数学实验的交互式实验平台：数列极限、函数图形与性态、方程近似解。">
+  <title>数学实验 · 交互式实验平台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="paper-bg" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <div class="brand">
+      <span class="brand-mark">∑</span>
+      <span class="brand-text">
+        <b>数学实验</b>
+        <small>工科数学分析 · 交互平台</small>
+      </span>
+    </div>
+
+    <nav class="side-nav">
+      <a class="nav-link active" href="#home" data-nav="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+        <span>首页</span>
+      </a>
+      <a class="nav-link" href="#exp1" data-nav="exp1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2"/><circle cx="9" cy="11" r="2"/><circle cx="14" cy="8" r="2"/><circle cx="19" cy="7" r="2"/><path d="M4 5h16M4 21h16"/></svg>
+        <span>实验一<small>数列的极限</small></span>
+      </a>
+      <a class="nav-link" href="#exp2" data-nav="exp2">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c2-12 4-12 6 0s4 9 6 1 4-8 6-1"/><path d="M3 3v18h18"/></svg>
+        <span>实验二<small>函数图形与性态</small></span>
+      </a>
+      <a class="nav-link" href="#exp3" data-nav="exp3">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-9 6-9 9 0s5 7 8 1"/><path d="M3 3v18h18"/><circle cx="12" cy="12" r="2.3"/></svg>
+        <span>实验三<small>方程的近似解</small></span>
+      </a>
+      <a class="nav-link" href="#report" data-nav="report">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
+        <span>实验报告<small>答案 · 使用说明</small></span>
+      </a>
+    </nav>
+
+    <div class="side-source">
+      <div class="source-icon">PDF</div>
+      <div>
+        <b>原题依据</b>
+        <p>《数学实验》三个实验，共 16 页。</p>
+        <a href="assets/数学实验.pdf" download>下载原题 PDF</a>
+      </div>
+    </div>
+
+    <div class="side-foot">
+      <span class="pulse"></span>
+      <span>纯前端计算 · 离线可用</span>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="打开导航" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="top-label"><span class="tiny-star">✦</span> 数学实验交互平台</div>
+      <div class="top-right">
+        <span class="top-chip">当前浏览器即可运行</span>
+        <a class="top-link" href="#report">生成报告</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ==================== 首页 ==================== -->
+      <section class="page-section hero-section" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> 工科数学分析 · 数学实验</div>
+          <h1>把极限、曲线与方程，<br><em>变成看得见的实验。</em></h1>
+          <p class="hero-lead">依据《数学实验》中的三个实验完整构建。所有例题与实验习题都可以交互求解、动态绘图，并一键生成含答案与使用说明的实验报告。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#exp1">从实验一开始 <span>→</span></a>
+            <a class="btn btn-ghost" href="#report">查看实验报告</a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="ok"></i> 无需安装</span>
+            <span><i class="ok"></i> 无需联网</span>
+            <span><i class="ok"></i> 支持打印 / 导出</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <div>
+                <span class="tiny-label">实验一 · 例 1</span>
+                <h3>点列收敛到直线 <span>y = 1</span></h3>
+              </div>
+              <span class="live-badge"><i></i> LIVE</span>
+            </div>
+            <canvas id="heroPlot" height="235" aria-label="数列 n sin(1/n) 收敛到 1 的动态点图"></canvas>
+            <div class="hero-card-foot">
+              <span>aₙ = n sin(1/n)</span>
+              <span>n → ∞</span>
+              <strong>aₙ → 1</strong>
+            </div>
+          </div>
+          <div class="hero-float float-one">
+            <span class="float-icon">π</span>
+            <div><small>割圆术</small><b>3.1415926535…</b></div>
+          </div>
+          <div class="hero-float float-two">
+            <span class="float-icon">√</span>
+            <div><small>方程近似解</small><b>x ≈ 1.2211248</b></div>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div><b>3</b><span>个完整实验</span></div>
+          <div><b>6</b><span>道实验习题</span></div>
+          <div><b>16</b><span>页原题内容</span></div>
+          <div><b>100%</b><span>浏览器离线运行</span></div>
+        </div>
+      </section>
+
+      <section class="page-section content-section" id="experiments">
+        <div class="section-heading">
+          <div class="eyebrow"><span></span> EXPERIMENTS</div>
+          <h2>三个实验，一条完整的数形结合路径</h2>
+          <p>从“无限接近”的观察，到函数图形的性态判断，再到方程近似解的算法实现。</p>
+        </div>
+
+        <div class="experiment-cards">
+          <a class="exp-card exp-card-blue" href="#exp1">
+            <div class="exp-card-top">
+              <span class="exp-no">01</span>
+              <span class="exp-status">可交互</span>
+            </div>
+            <div class="exp-card-art art-limit" aria-hidden="true">
+              <svg viewBox="0 0 240 110"><path class="axis" d="M12 90h216M30 100V10"/><path class="limit" d="M12 30h216"/><g class="dots"><circle cx="45" cy="78" r="3"/><circle cx="65" cy="55" r="3"/><circle cx="86" cy="43" r="3"/><circle cx="108" cy="36" r="3"/><circle cx="132" cy="33" r="3"/><circle cx="158" cy="31.5" r="3"/><circle cx="184" cy="30.5" r="3"/><circle cx="210" cy="30" r="3"/></g></svg>
+            </div>
+            <h3>数列的极限</h3>
+            <p>用点图、割圆术和迭代数列，观察“无限接近”的过程。</p>
+            <div class="exp-tags"><span>例 1–3</span><span>习题 1–2</span></div>
+            <div class="exp-enter">进入实验 <span>→</span></div>
+          </a>
+
+          <a class="exp-card exp-card-teal" href="#exp2">
+            <div class="exp-card-top">
+              <span class="exp-no">02</span>
+              <span class="exp-status">可交互</span>
+            </div>
+            <div class="exp-card-art art-curve" aria-hidden="true">
+              <svg viewBox="0 0 240 110"><path class="axis" d="M12 90h216M30 100V10"/><path class="curve" d="M24 22c22 68 36 68 44 44 12-36 32-46 44-10 13 39 34 28 45-14 10-37 30-35 49-12"/><circle cx="91" cy="80" r="3"/><circle cx="168" cy="41" r="3"/></svg>
+            </div>
+            <h3>一元函数图形及其性态</h3>
+            <p>从图形观察单调性、凹凸性、极值点与拐点。</p>
+            <div class="exp-tags"><span>例 1–3</span><span>习题 1–2</span></div>
+            <div class="exp-enter">进入实验 <span>→</span></div>
+          </a>
+
+          <a class="exp-card exp-card-amber" href="#exp3">
+            <div class="exp-card-top">
+              <span class="exp-no">03</span>
+              <span class="exp-status">可交互</span>
+            </div>
+            <div class="exp-card-art art-root" aria-hidden="true">
+              <svg viewBox="0 0 240 110"><path class="axis" d="M12 90h216M30 100V10"/><path class="curve" d="M22 84c37 0 58-8 74-28 12-15 22-22 38-22 20 0 40 17 72 36"/><circle cx="112" cy="90" r="4"/><path class="focus" d="M112 48v54"/></svg>
+            </div>
+            <h3>方程的近似解</h3>
+            <p>图形法圈定区间，二分法与 Newton 迭代逐步逼近。</p>
+            <div class="exp-tags"><span>例 1–3</span><span>习题 1–2</span></div>
+            <div class="exp-enter">进入实验 <span>→</span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="page-section workflow-section">
+        <div class="section-heading compact">
+          <div class="eyebrow"><span></span> WORKFLOW</div>
+          <h2>像做实验一样学数学</h2>
+        </div>
+        <div class="workflow-grid">
+          <div class="workflow-item"><span>01</span><b>读题</b><p>对照原题理解实验目的与数列、函数或方程。</p></div>
+          <div class="workflow-item"><span>02</span><b>调节</b><p>拖动参数、播放动画，观察图形与数值的变化。</p></div>
+          <div class="workflow-item"><span>03</span><b>验证</b><p>用表格、误差和算法迭代验证观察到的规律。</p></div>
+          <div class="workflow-item"><span>04</span><b>成文</b><p>自动汇总习题答案与使用说明，打印或导出报告。</p></div>
+        </div>
+        <div class="pdf-banner">
+          <div class="pdf-banner-icon">∑</div>
+          <div>
+            <h3>原题已内置</h3>
+            <p>网站中的例题编号、实验顺序与页面内容，均按《数学实验》PDF 整理。你随时可以下载原题对照。</p>
+          </div>
+          <a class="btn btn-light" href="assets/数学实验.pdf" download>下载原题 PDF</a>
+        </div>
+      </section>
+
+      <!-- ==================== 实验一 ==================== -->
+      <section class="page-section experiment-section" id="exp1">
+        <div class="exp-heading">
+          <div>
+            <div class="eyebrow"><span></span> EXPERIMENT 01</div>
+            <h2>数列的极限</h2>
+            <p class="exp-lead">用数值表和图形观察数列的变化趋势，理解“当 <i>n</i> 无限增大时，<i>a<sub>n</sub></i> 无限接近某个常数”的含义。</p>
+          </div>
+          <div class="exp-index">
+            <span>原题页码</span><b>1 – 4</b>
+            <small>例 1–3 · 习题 1–2</small>
+          </div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="objective"><span class="obj-icon">◎</span><div><b>实验目的</b><p>加深对数列极限概念的理解，掌握用数形结合观察极限的方法。</p></div></div>
+          <div class="objective"><span class="obj-icon">◫</span><div><b>核心工具</b><p>点图、割圆术、算术—几何平均迭代、数值误差比较。</p></div></div>
+          <div class="objective"><span class="obj-icon">⌘</span><div><b>对应命令</b><p>Table、ListPlot、Show、Do、For、N。</p></div></div>
+        </div>
+
+        <div class="tab-shell" data-tab-group="exp1">
+          <div class="tabbar" role="tablist" aria-label="实验一内容">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="exp1-ex1"><span class="tab-no">例1</span> 点图观察</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp1-ex2"><span class="tab-no">例2</span> 割圆术</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp1-ex3"><span class="tab-no">例3</span> 迭代数列</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp1-ex"><span class="tab-no">习题</span> 答案与探究</button>
+          </div>
+
+          <!-- 例1 -->
+          <article class="tab-panel active" id="exp1-ex1" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 1 · 数列极限</div>
+                <h3>用数形结合观察极限<br><span class="math-inline">lim<sub>n→∞</sub> n sin(1/n) = 1</span></h3>
+                <p class="lab-statement">构造数据表，包含数列 <span class="math-inline">a<sub>n</sub> = n sin(1/n)</span> 的前若干项；在坐标系中描出点 <span class="math-inline">(n, a<sub>n</sub>)</span>，观察当 <i>n</i> 越来越大时点列的变化趋势。</p>
+                <div class="formula">
+                  <span class="formula-tag">数列</span>
+                  <span>a<sub>n</sub> = n · sin(1/n),&nbsp; n = 1, 2, 3, …</span>
+                  <span class="formula-arrow">→</span>
+                  <span class="formula-result">a<sub>n</sub> → 1</span>
+                </div>
+                <ul class="method-list">
+                  <li><b>取点</b>：用 <code>Table</code> 生成前 N 项。</li>
+                  <li><b>描点</b>：用 <code>ListPlot</code> 画出散点图。</li>
+                  <li><b>观察</b>：随着 <i>N</i> 增大，点列逐渐贴近直线 <i>y</i> = 1。</li>
+                  <li><b>验证</b>：计算 <span class="math-inline">|a<sub>n</sub> − 1|</span>，看误差是否趋于 0。</li>
+                </ul>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 1-1</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>data = Table[i*Sin[1/i], {i, 1, 10}];
+ListPlot[data, PlotRange -&gt; {0, 2},
+ PlotStyle -&gt; {PointSize[0.018]}]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">POINT PLOT</span><h4>点列 <i>a<sub>n</sub></i> = <i>n</i> sin(1/<i>n</i>)</h4></div>
+                    <span class="chart-badge">极限线 y = 1</span>
+                  </div>
+                  <canvas id="exp1Ex1Plot" height="320" aria-label="n sin(1/n) 的点图"></canvas>
+                  <div class="chart-note">拖动下方“项数 N”，观察点列逐步逼近水平虚线。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="control-row">
+                    <label for="exp1Ex1N">项数 N</label>
+                    <output id="exp1Ex1NValue">50</output>
+                  </div>
+                  <input id="exp1Ex1N" class="range" type="range" min="1" max="50" step="1" value="50">
+                  <div class="control-actions">
+                    <button class="btn btn-primary btn-sm" id="exp1Ex1Play"><span class="play-icon">▶</span> 播放收敛过程</button>
+                    <button class="btn btn-ghost btn-sm" id="exp1Ex1Reset">重置</button>
+                  </div>
+                  <div class="readout-row">
+                    <div><span>当前 n</span><b id="exp1Ex1ReadN">50</b></div>
+                    <div><span>a<sub>n</sub></span><b id="exp1Ex1ReadA">—</b></div>
+                    <div><span>|a<sub>n</sub> − 1|</span><b id="exp1Ex1ReadErr">—</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-card">
+              <div class="data-head">
+                <div><span class="data-kicker">TABLE</span><h4>前 10 项的数据表</h4></div>
+                <p>与图 1-1 的程序对应；右侧同时给出与极限 1 的差。</p>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp1Ex1Table">
+                  <thead><tr><th>n</th><th>a<sub>n</sub> = n sin(1/n)</th><th>|a<sub>n</sub> − 1|</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>观察结论：</b>n = 10 时 a<sub>10</sub> = 0.998334166…；n = 50 时 a<sub>50</sub> = 0.9999333347，误差已小于 10<sup>−4</sup>。点列从下方单调趋近直线 y = 1，这与极限 <span class="math-inline">lim<sub>n→∞</sub> n sin(1/n) = 1</span> 一致。</p>
+            </div>
+          </article>
+
+          <!-- 例2 -->
+          <article class="tab-panel" id="exp1-ex2" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 2 · 割圆术</div>
+                <h3>刘徽割圆术：让正多边形逼近圆</h3>
+                <p class="lab-statement">把单位圆内接正多边形的边数依次加倍，用面积 <span class="math-inline">S<sub>n</sub></span> 逼近圆面积 <span class="math-inline">π</span>。从图形和数值两个角度理解“边数无限增加，面积无限逼近圆面积”。</p>
+                <div class="formula formula-columns">
+                  <span class="formula-tag">面积公式</span>
+                  <span>S<sub>n</sub> = 6 · 2<sup>n−1</sup> · <span class="frac"><span>1</span><span>2</span></span> · sin(<span class="frac"><span>2π</span><span>6 · 2<sup>n−1</sup></span></span>)</span>
+                  <span class="formula-arrow">→</span>
+                  <span class="formula-result">π</span>
+                </div>
+                <div class="polygon-gallery" aria-label="正六、十二、十八、二十四边形">
+                  <figure><canvas id="poly6" height="90" aria-label="正六边形内接于单位圆"></canvas><figcaption>6 边</figcaption></figure>
+                  <figure><canvas id="poly12" height="90" aria-label="正十二边形内接于单位圆"></canvas><figcaption>12 边</figcaption></figure>
+                  <figure><canvas id="poly18" height="90" aria-label="正十八边形内接于单位圆"></canvas><figcaption>18 边</figcaption></figure>
+                  <figure><canvas id="poly24" height="90" aria-label="正二十四边形内接于单位圆"></canvas><figcaption>24 边</figcaption></figure>
+                </div>
+                <p class="chart-note">说明：原题图 1-6 用 6、12、18、24 边作直观展示；下面的面积表按公式 <i>S<sub>n</sub></i> 的加倍规律 6·2<sup>n−1</sup> 计算。</p>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 1-5 · 图 1-7</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>For[n = 1, n &lt; 21, n++,
+  sn = N[6*2^(n - 1)*1/2*Sin[2*Pi/(6*2^(n - 1))], 20];
+  delta = N[Pi - sn, 20];
+  Print["圆内接", 6*2^(n - 1), "边形的面积为", sn,
+        "   圆周率的误差为", delta]]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">REGULAR POLYGON</span><h4>单位圆内接 <span id="exp1Ex2Sides">3,145,728</span> 边形</h4></div>
+                    <span class="chart-badge">圆面积 = π</span>
+                  </div>
+                  <canvas id="exp1Ex2Plot" height="320" aria-label="单位圆内接正多边形"></canvas>
+                  <div class="chart-note" id="exp1Ex2Cap">当边数很大时，图形按至多 1440 边形绘制；面积仍按真实边数计算。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="control-row">
+                    <label for="exp1Ex2N">割圆次数 n</label>
+                    <output id="exp1Ex2NValue">20</output>
+                  </div>
+                  <input id="exp1Ex2N" class="range" type="range" min="1" max="20" step="1" value="20">
+                  <div class="readout-row">
+                    <div><span>正多边形边数</span><b id="exp1Ex2ReadSides">—</b></div>
+                    <div><span>面积 S<sub>n</sub></span><b id="exp1Ex2ReadArea">—</b></div>
+                    <div><span>|S<sub>n</sub> − π|</span><b id="exp1Ex2ReadErr">—</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-card">
+              <div class="data-head">
+                <div><span class="data-kicker">TABLE</span><h4>n = 1 至 20 的面积与误差</h4></div>
+                <p>原题图 1-8 给出的是最后三项；这里完整列出 20 组数据。</p>
+              </div>
+              <div class="table-wrap tall-table">
+                <table class="data-table" id="exp1Ex2Table">
+                  <thead><tr><th>n</th><th>边数</th><th>面积 S<sub>n</sub></th><th>|S<sub>n</sub> − π|</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>观察结论：</b>n = 20 时，圆内接 3,145,728 边形的面积为 3.141592653587704…，与 π 的差约为 2.09 × 10<sup>−12</sup>。n 越大，面积越大，误差越小，体现了“割之弥细，所失弥少”的极限思想。</p>
+            </div>
+          </article>
+
+          <!-- 例3 -->
+          <article class="tab-panel" id="exp1-ex3" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 3 · 迭代数列</div>
+                <h3>算术—几何平均数列的极限</h3>
+                <p class="lab-statement">设 <span class="math-inline">x<sub>1</sub> = 1, y<sub>1</sub> = 2</span>，由算术平均与几何平均反复迭代。观察两个数列是否都存在极限，以及它们的极限是否相等。</p>
+                <div class="formula-stack">
+                  <div><span>x<sub>n+1</sub> = √(x<sub>n</sub> y<sub>n</sub>)</span><span class="formula-arrow">,&nbsp;</span><span>y<sub>n+1</sub> = (x<sub>n</sub> + y<sub>n</sub>) / 2</span></div>
+                  <div class="formula-small">x<sub>1</sub> = 1, y<sub>1</sub> = 2, n = 1, 2, …</div>
+                </div>
+                <ul class="method-list">
+                  <li>先输出前 10 项，观察数值变化。</li>
+                  <li>几何平均总不大于算术平均，因此 <span class="math-inline">x<sub>n</sub> ≤ y<sub>n</sub></span>。</li>
+                  <li>两数列单调有界，极限存在且相等，这个共同极限是 <b>AGM(1, 2)</b>。</li>
+                </ul>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 1-9</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>f[x_, y_] := Sqrt[x*y]; g[x_, y_] := (x + y)/2;
+x = 1; y = 2;
+For[n = 2, n &lt;= 10, n++,
+  xN = x; yN = y;
+  x = N[f[xN, yN], 20]; y = N[g[xN, yN], 20];
+  Print[x, "    ", y];]
+Print["x10=  ", x, "    y10=", y]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">TWO SEQUENCES</span><h4><i>x<sub>n</sub></i> 与 <i>y<sub>n</sub></i> 的收敛</h4></div>
+                    <span class="chart-badge">共同极限 ≈ 1.45679</span>
+                  </div>
+                  <canvas id="exp1Ex3Plot" height="320" aria-label="x_n 与 y_n 的收敛图"></canvas>
+                  <div class="chart-note">两条曲线迅速靠拢，第 5 项起在双精度下已完全相同。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="control-row">
+                    <label for="exp1Ex3N">显示到第 n 项</label>
+                    <output id="exp1Ex3NValue">10</output>
+                  </div>
+                  <input id="exp1Ex3N" class="range" type="range" min="1" max="10" step="1" value="10">
+                  <div class="control-actions">
+                    <button class="btn btn-primary btn-sm" id="exp1Ex3Play"><span class="play-icon">▶</span> 播放</button>
+                    <button class="btn btn-ghost btn-sm" id="exp1Ex3Reset">重置</button>
+                  </div>
+                  <div class="readout-row">
+                    <div><span>x<sub>n</sub></span><b id="exp1Ex3ReadX">—</b></div>
+                    <div><span>y<sub>n</sub></span><b id="exp1Ex3ReadY">—</b></div>
+                    <div><span>|x<sub>n</sub> − y<sub>n</sub>|</span><b id="exp1Ex3ReadDiff">—</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-card">
+              <div class="data-head">
+                <div><span class="data-kicker">TABLE</span><h4>前 10 项迭代数据</h4></div>
+                <p>与图 1-10 对应。</p>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp1Ex3Table">
+                  <thead><tr><th>n</th><th>x<sub>n</sub></th><th>y<sub>n</sub></th><th>|x<sub>n</sub> − y<sub>n</sub>|</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>观察结论：</b>x<sub>1</sub> = 1，y<sub>1</sub> = 2；x<sub>2</sub> = 1.4142135623730951，y<sub>2</sub> = 1.5；到第 5 项时两者均为 1.4567910310469068。数值上验证了两个数列有相同的极限。</p>
+            </div>
+          </article>
+
+          <!-- 实验一 习题 -->
+          <article class="tab-panel" id="exp1-ex" role="tabpanel">
+            <div class="exercise-intro">
+              <div class="lab-kicker">习题 1–2 · 完整解答</div>
+              <h3>两个探究：重要极限与递推数列</h3>
+              <p>先动手调节参数观察趋势，再对照下方结论与证明。每道题都保留了“观察—猜想—证明”的完整链条。</p>
+            </div>
+
+            <section class="exercise-card">
+              <div class="exercise-title-row">
+                <div><span class="ex-badge">习题 1</span><h4>观察重要极限 <span class="math-inline">lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup> = e</span></h4></div>
+                <span class="answer-pill">答案：e</span>
+              </div>
+              <p class="exercise-text">设计程序，让 <i>n</i> 从小到大变化，计算 <span class="math-inline">a<sub>n</sub> = (1 + 1/n)<sup>n</sup></span>，并观察数列的变化趋势。</p>
+              <div class="exercise-split">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">LIMIT TO e</span><h4><i>a<sub>n</sub></i> = (1 + 1/<i>n</i>)<sup><i>n</i></sup></h4></div>
+                    <span class="chart-badge">e ≈ 2.718281828</span>
+                  </div>
+                  <canvas id="exp1ExLimitPlot" height="270" aria-label="(1+1/n)^n 收敛到 e 的图"></canvas>
+                  <div class="chart-note" id="exp1ExLimitNote">数列从下方趋近于 e。n 越大，误差约按 1/(2n) 的速度减小。</div>
+                </div>
+                <div class="exercise-side">
+                  <div class="control-panel">
+                    <div class="control-row"><label for="exp1ExLimitN">项数 N</label><output id="exp1ExLimitNValue">50</output></div>
+                    <input id="exp1ExLimitN" class="range" type="range" min="1" max="200" step="1" value="50">
+                    <div class="quick-btns">
+                      <button class="mini-btn" data-ex1-limit="10">10</button>
+                      <button class="mini-btn" data-ex1-limit="100">100</button>
+                      <button class="mini-btn" data-ex1-limit="1000">1,000</button>
+                      <button class="mini-btn" data-ex1-limit="1000000">10<sup>6</sup></button>
+                      <button class="mini-btn" data-ex1-limit="1000000000">10<sup>9</sup></button>
+                    </div>
+                    <div class="readout-row">
+                      <div><span>当前 n</span><b id="exp1ExLimitReadN">50</b></div>
+                      <div><span>a<sub>n</sub></span><b id="exp1ExLimitReadA">—</b></div>
+                      <div><span>a<sub>n</sub> − e</span><b id="exp1ExLimitReadErr">—</b></div>
+                    </div>
+                  </div>
+                  <div class="note-box">
+                    <b>观察</b>
+                    <p>n = 10 时 a<sub>n</sub> ≈ 2.59374246；n = 1000 时 ≈ 2.71692393；n = 10<sup>6</sup> 时 ≈ 2.71828047。它逐渐接近 e = 2.718281828459045…</p>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap compact-table">
+                <table class="data-table" id="exp1ExLimitTable">
+                  <thead><tr><th>n</th><th>1</th><th>2</th><th>5</th><th>10</th><th>100</th><th>1,000</th><th>10<sup>6</sup></th><th>10<sup>9</sup></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="answer-card">
+                <div class="answer-label">结论</div>
+                <p>该数列单调递增且有上界，极限为自然常数 <b>e</b>：<span class="math-inline">lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup> = e</span>。</p>
+              </div>
+            </section>
+
+            <section class="exercise-card">
+              <div class="exercise-title-row">
+                <div><span class="ex-badge">习题 2</span><h4>递推数列 <span class="math-inline">x<sub>n+1</sub> = x<sub>n</sub><sup>2</sup> + x<sub>n</sub></span> 的极限</h4></div>
+                <span class="answer-pill">答案：极限存在，等于 2</span>
+              </div>
+              <p class="exercise-text">设 <span class="math-inline">x<sub>1</sub> = 1/2</span>，<span class="math-inline">x<sub>n+1</sub> = x<sub>n</sub><sup>2</sup> + x<sub>n</sub></span>，且 <span class="math-inline">y<sub>n</sub> = 1/(x<sub>1</sub> + 1) + 1/(x<sub>2</sub> + 1) + ⋯ + 1/(x<sub>n</sub> + 1)</span>。设计程序观察 <span class="math-inline">y<sub>n</sub></span> 的变化趋势，并判断其极限是否存在。</p>
+              <div class="exercise-split">
+                <div class="chart-stack">
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <div><span class="chart-kicker">y<sub>n</sub> → 2</span><h4>部分和数列 <i>y<sub>n</sub></i></h4></div>
+                      <span class="chart-badge">极限线 y = 2</span>
+                    </div>
+                    <canvas id="exp1Ex2SeqPlot" height="230" aria-label="y_n 收敛到 2 的图"></canvas>
+                  </div>
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <div><span class="chart-kicker">GROWTH</span><h4><i>x<sub>n</sub></i> 的快速增长</h4></div>
+                      <span class="chart-badge">对数纵轴</span>
+                    </div>
+                    <canvas id="exp1Ex2XPlot" height="200" aria-label="x_n 的对数增长图"></canvas>
+                    <div class="chart-note">x<sub>n</sub> 增长极快，用 log<sub>10</sub> x<sub>n</sub> 展示其数量级。</div>
+                  </div>
+                </div>
+                <div class="exercise-side">
+                  <div class="control-panel">
+                    <div class="control-row"><label for="exp1Ex2SeqN">显示到第 n 项</label><output id="exp1Ex2SeqNValue">10</output></div>
+                    <input id="exp1Ex2SeqN" class="range" type="range" min="1" max="10" step="1" value="10">
+                    <div class="readout-row">
+                      <div><span>x<sub>n</sub></span><b id="exp1Ex2SeqReadX">—</b></div>
+                      <div><span>y<sub>n</sub></span><b id="exp1Ex2SeqReadY">—</b></div>
+                      <div><span>2 − 1/x<sub>n+1</sub></span><b id="exp1Ex2SeqReadClosed">—</b></div>
+                    </div>
+                  </div>
+                  <div class="proof-card">
+                    <div class="proof-title">证明要点</div>
+                    <div class="proof-step"><span>1</span><p>由 <span class="math-inline">x<sub>n+1</sub> = x<sub>n</sub>(x<sub>n</sub> + 1)</span>，得</p></div>
+                    <div class="formula formula-small">
+                      <span><span class="frac"><span>1</span><span>x<sub>n</sub> + 1</span></span> = <span class="frac"><span>x<sub>n</sub></span><span>x<sub>n+1</sub></span></span> = <span class="frac"><span>1</span><span>x<sub>n</sub></span></span> − <span class="frac"><span>1</span><span>x<sub>n+1</sub></span></span>.</span>
+                    </div>
+                    <div class="proof-step"><span>2</span><p>累加后中间项相消：</p></div>
+                    <div class="formula formula-small"><span>y<sub>n</sub> = 1/x<sub>1</sub> − 1/x<sub>n+1</sub> = 2 − 1/x<sub>n+1</sub>.</span></div>
+                    <div class="proof-step"><span>3</span><p>又 <span class="math-inline">x<sub>n</sub></span> 单调递增且无界：若它有上界，则由单调有界定理收敛于 L，取极限得 L = L<sup>2</sup> + L，只能 L = 0，与 x<sub>n</sub> ≥ 1/2 矛盾。因此 x<sub>n</sub> → ∞。</p></div>
+                    <div class="proof-step"><span>4</span><p>所以 <span class="math-inline">y<sub>n</sub> = 2 − 1/x<sub>n+1</sub> → 2</span>。极限存在，且为 <b>2</b>。</p></div>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap compact-table">
+                <table class="data-table" id="exp1Ex2SeqTable">
+                  <thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="answer-card">
+                <div class="answer-label">结论</div>
+                <p><b>极限存在，且 lim<sub>n→∞</sub> y<sub>n</sub> = 2。</b>数值上，y<sub>10</sub> 已经在双精度下显示为 2.000000000000000，但理论证明才是判断极限的关键。</p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 实验二 ==================== -->
+      <section class="page-section experiment-section" id="exp2">
+        <div class="exp-heading">
+          <div>
+            <div class="eyebrow"><span></span> EXPERIMENT 02</div>
+            <h2>一元函数图形及其性态</h2>
+            <p class="exp-lead">用图形认识函数，再由导数判断单调性、凹凸性、极值点与拐点，建立“数形结合”的研究方法。</p>
+          </div>
+          <div class="exp-index">
+            <span>原题页码</span><b>1 – 5</b>
+            <small>例 1–3 · 习题 1–2</small>
+          </div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="objective"><span class="obj-icon">⌁</span><div><b>实验目的</b><p>熟悉函数作图，借助图形观察函数性态，并用导数进行验证。</p></div></div>
+          <div class="objective"><span class="obj-icon">◫</span><div><b>核心工具</b><p>函数绘图、参数曲线、动态参数、一阶与二阶导数。</p></div></div>
+          <div class="objective"><span class="obj-icon">⌘</span><div><b>对应命令</b><p>Plot、ParametricPlot、Show、Manipulate、Solve。</p></div></div>
+        </div>
+
+        <div class="tab-shell" data-tab-group="exp2">
+          <div class="tabbar" role="tablist" aria-label="实验二内容">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="exp2-ex1"><span class="tab-no">例1</span> 三类图形</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp2-ex2"><span class="tab-no">例2</span> 幂函数动画</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp2-ex3"><span class="tab-no">例3</span> 导数与性态</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp2-ex"><span class="tab-no">习题</span> 答案与探究</button>
+          </div>
+
+          <!-- 例1 -->
+          <article class="tab-panel active" id="exp2-ex1" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 1 · 三类图形</div>
+                <h3>在同一坐标系下绘制三类图形</h3>
+                <div class="formula-stack">
+                  <div><span>(1)&nbsp; f(x) = (x<sup>4</sup> + x<sup>3</sup> + x<sup>2</sup> + x)/(x<sup>2</sup> + x + 1)</span></div>
+                  <div><span>(2)&nbsp; x(t) = cos t sin 2t,&nbsp; y(t) = sin t cos 3t</span></div>
+                  <div><span>(3)&nbsp; g(x) = sin(x<sup>2</sup>)/x (x ≠ 0),&nbsp; g(0) = 0</span></div>
+                </div>
+                <p class="lab-statement">分别用 <code>Plot</code> 和 <code>ParametricPlot</code> 绘制三类图形，再用 <code>Show</code> 合并。注意观察 <i>f</i> 的零点与渐近趋势、参数曲线的对称性，以及 <i>g</i> 在原点附近为什么连续。</p>
+                <ul class="method-list">
+                  <li><i>f</i> 的分母 <span class="math-inline">x<sup>2</sup> + x + 1 &gt; 0</span>，定义域为全体实数。</li>
+                  <li><i>g</i> 在 <i>x</i> → 0 时，<span class="math-inline">sin(x<sup>2</sup>)/x ∼ x → 0</span>，补充定义后连续。</li>
+                  <li>参数曲线由 <i>t</i> 控制，整体位于有限区域内。</li>
+                </ul>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 2-1</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>f[x_] := (x^4 + x^3 + x^2 + x)/(x^2 + x + 1);
+t1 = Plot[f[x], {x, -2, 2}, PlotStyle -&gt; RGBColor[0, 1, 0]];
+t2 = ParametricPlot[{Cos[t] Sin[2 t], Sin[t] Cos[3 t]},
+   {t, 0, 2 Pi}, PlotStyle -&gt; RGBColor[0, 0, 0],
+   PlotRange -&gt; {{-1.2, 1.2}, {-1.2, 1.2}}];
+g[x_] := If[x != 0, Sin[x^2]/x, 0];
+t3 = Plot[g[x], {x, -2, 2}, PlotStyle -&gt; RGBColor[0, 0, 1]];
+Show[t1, t2, t3, PlotRange -&gt; {-1, 1}]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">SHOW</span><h4>三类图形</h4></div>
+                    <div class="view-switch" id="exp2ViewSwitch">
+                      <button class="view-btn active" data-exp2-view="all">合并</button>
+                      <button class="view-btn" data-exp2-view="f">f(x)</button>
+                      <button class="view-btn" data-exp2-view="param">参数曲线</button>
+                      <button class="view-btn" data-exp2-view="g">g(x)</button>
+                    </div>
+                  </div>
+                  <canvas id="exp2Ex1Plot" height="360" aria-label="三类函数图形"></canvas>
+                  <div class="chart-note" id="exp2Ex1Note">合并图采用与原题一致的纵轴范围 [-1.2, 1.2]，便于观察曲线交会与对称性。</div>
+                </div>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>图形观察：</b>f 的图像经过 (0,0) 与 (−1,0)，由于分母恒正，曲线连续；参数曲线呈中心对称的花瓣形；g 在原点附近像直线 y = x，这说明补充定义 g(0) = 0 后函数在原点连续。</p>
+            </div>
+          </article>
+
+          <!-- 例2 -->
+          <article class="tab-panel" id="exp2-ex2" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 2 · 动态参数</div>
+                <h3>制作 <span class="math-inline">y = x<sup>p</sup></span> 的图形动画</h3>
+                <p class="lab-statement">在第一象限内观察指数 <i>p</i> 对幂函数图形的影响。原题取 <i>p</i> = 1, 1.5, 2, 2.5, 3，步长为 1/2。</p>
+                <div class="formula">
+                  <span class="formula-tag">研究对象</span>
+                  <span>y = x<sup>p</sup>,&nbsp; x ∈ [0, 3],&nbsp; p ∈ [1, 3]</span>
+                </div>
+                <ul class="method-list">
+                  <li><b>p = 1</b>：直线 y = x。</li>
+                  <li><b>1 &lt; p &lt; 3</b>：在 (0,1) 内低于 y = x，在 (1,3] 内高于 y = x，曲线下凸。</li>
+                  <li><b>p 增大</b>：x &gt; 1 时曲线变陡；x 接近 0 时更贴近 x 轴。</li>
+                </ul>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 2-3</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>Do[t = Plot[x^p, {x, 0, 3}, PlotRange -&gt; {0, 10}];
+   Print[t], {p, 1, 3, 1/2}]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">POWER FAMILY</span><h4><i>y</i> = <i>x</i><sup id="exp2Ex2PShow">2</sup></h4></div>
+                    <span class="chart-badge">x ∈ [0, 3]</span>
+                  </div>
+                  <canvas id="exp2Ex2Plot" height="340" aria-label="幂函数 y=x^p 动画"></canvas>
+                  <div class="chart-note">纵轴固定为 [0,10]，与原题图 2-4 一致；p = 3 时曲线在 x ≈ 2.15 处离开视野。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="control-row"><label for="exp2Ex2P">指数 p</label><output id="exp2Ex2PValue">2.00</output></div>
+                  <input id="exp2Ex2P" class="range" type="range" min="1" max="3" step="0.125" value="2">
+                  <div class="control-actions">
+                    <button class="btn btn-primary btn-sm" id="exp2Ex2Play"><span class="play-icon">▶</span> 播放 p 的变化</button>
+                    <button class="btn btn-ghost btn-sm" id="exp2Ex2Reset">重置</button>
+                  </div>
+                  <div class="frame-row">
+                    <span>典型帧</span>
+                    <button class="mini-btn" data-exp2-p="1">1</button>
+                    <button class="mini-btn" data-exp2-p="1.5">1.5</button>
+                    <button class="mini-btn" data-exp2-p="2">2</button>
+                    <button class="mini-btn" data-exp2-p="2.5">2.5</button>
+                    <button class="mini-btn" data-exp2-p="3">3</button>
+                  </div>
+                  <div class="readout-row">
+                    <div><span>p</span><b id="exp2Ex2ReadP">2.000</b></div>
+                    <div><span>曲线类型</span><b id="exp2Ex2ReadType">抛物线</b></div>
+                    <div><span>x = 2 时 y</span><b id="exp2Ex2ReadY">4.000</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>观察结论：</b>p 越大，第一象限中 x &gt; 1 部分的曲线越陡；对 0 &lt; x &lt; 1，p 越大 y = x<sup>p</sup> 越小。五个典型帧清晰地展示了指数对幂函数图形的影响。</p>
+            </div>
+          </article>
+
+          <!-- 例3 -->
+          <article class="tab-panel" id="exp2-ex3" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 3 · 导数与性态</div>
+                <h3>用 <span class="math-inline">f′(x)</span> 与 <span class="math-inline">f″(x)</span> 找出驻点和拐点</h3>
+                <div class="formula-stack">
+                  <div><span>f(x) = x<sup>5</sup> + x<sup>4</sup> − 5x<sup>3</sup> − x<sup>2</sup> + 8x − 4</span></div>
+                  <div class="formula-small"><span>f′(x) = 5x<sup>4</sup> + 4x<sup>3</sup> − 15x<sup>2</sup> − 2x + 8,&nbsp;&nbsp; f″(x) = 20x<sup>3</sup> + 12x<sup>2</sup> − 30x − 2</span></div>
+                </div>
+                <p class="lab-statement">先求 <i>f</i> 的零点，再看一阶导数与二阶导数的图形，判断函数在哪些点改变单调性、在哪些点改变弯曲方向。最后用 <code>Solve</code> 精确求出这些关键点。</p>
+                <div class="fact-row">
+                  <div><span>f′ 的零点</span><b>x = −2, −4/5, 1（二重）</b></div>
+                  <div><span>f″ 的零点</span><b>x = 1, (−8 ± 3√6)/10</b></div>
+                </div>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 2-9 · 图 2-11</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>f[x_] := -4 + 8 x - x^2 - 5 x^3 + x^4 + x^5;
+Plot[f[x], {x, -3, 3}, GridLines -&gt; Automatic,
+  Frame -&gt; True, PlotStyle -&gt; RGBColor[1, 0, 0]]
+Plot[f'[x], {x, -3, 3}, GridLines -&gt; Automatic,
+  Frame -&gt; True, PlotStyle -&gt; RGBColor[1, 0, 0]]
+Plot[f''[x], {x, -3, 3}, GridLines -&gt; Automatic,
+  Frame -&gt; True, PlotStyle -&gt; RGBColor[1, 0, 0]]
+Solve[f'[x] == 0, x]
+Solve[f''[x] == 0, x]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">f(x)</span><h4>原函数图形</h4></div>
+                    <span class="chart-badge">x ∈ [−3, 3]</span>
+                  </div>
+                  <canvas id="exp2Ex3F" height="285" aria-label="f(x) 的图像"></canvas>
+                </div>
+                <div class="mini-chart-grid">
+                  <div class="chart-card mini">
+                    <div class="chart-head"><div><span class="chart-kicker">f′(x)</span><h4>一阶导数</h4></div><span class="chart-badge">驻点</span></div>
+                    <canvas id="exp2Ex3Fp" height="210" aria-label="f'(x) 的图像"></canvas>
+                  </div>
+                  <div class="chart-card mini">
+                    <div class="chart-head"><div><span class="chart-kicker">f″(x)</span><h4>二阶导数</h4></div><span class="chart-badge">拐点</span></div>
+                    <canvas id="exp2Ex3Fpp" height="210" aria-label="f''(x) 的图像"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-grid">
+              <div class="data-card">
+                <div class="data-head"><div><span class="data-kicker">STATIONARY POINTS</span><h4>驻点与极值</h4></div></div>
+                <div class="table-wrap">
+                  <table class="data-table" id="exp2Ex3StatTable">
+                    <thead><tr><th>x</th><th>f(x)</th><th>f′(x)</th><th>结论</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="data-card">
+                <div class="data-head"><div><span class="data-kicker">INFLECTION POINTS</span><h4>拐点</h4></div></div>
+                <div class="table-wrap">
+                  <table class="data-table" id="exp2Ex3InfTable">
+                    <thead><tr><th>x</th><th>f″(x)</th><th>f(x)</th><th>结论</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>结论：</b>x = −2 是极大值点，f(−2) = 0；x = −4/5 是极小值点，f(−4/5) = −8.39808；x = 1 处 f′(1) = 0 但导数不变号，因此不是极值点。f″ 的三个零点 x ≈ −1.5348469, −0.0651531, 1 都使凹凸性改变，对应三个拐点。</p>
+            </div>
+          </article>
+
+          <!-- 实验二 习题 -->
+          <article class="tab-panel" id="exp2-ex" role="tabpanel">
+            <div class="exercise-intro">
+              <div class="lab-kicker">习题 1–2 · 完整解答</div>
+              <h3>让参数改变图形，让图形解释性态</h3>
+              <p>下面两个交互实验分别对应原题的两道习题。先观察，再对照表格与结论。</p>
+            </div>
+
+            <section class="exercise-card">
+              <div class="exercise-title-row">
+                <div><span class="ex-badge">习题 1</span><h4>观察 <span class="math-inline">y = sin(cx)</span> 中参数 <i>c</i> 的影响</h4></div>
+                <span class="answer-pill">振幅不变，周期变为 2π/|c|</span>
+              </div>
+              <p class="exercise-text">制作形如 <span class="math-inline">y = sin(cx)</span> 的图形动画，观察参数 <i>c</i> 对函数图形的影响。</p>
+              <div class="exercise-split">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">FREQUENCY</span><h4><i>y</i> = sin(<span id="exp2SinCShow">1</span><i>x</i>)</h4></div>
+                    <span class="chart-badge">振幅 = 1（c ≠ 0）</span>
+                  </div>
+                  <canvas id="exp2SinPlot" height="300" aria-label="sin(cx) 的图像"></canvas>
+                  <div class="chart-note">横轴取 [−2π, 2π]，c 为负时图形关于原点反射。</div>
+                </div>
+                <div class="exercise-side">
+                  <div class="control-panel">
+                    <div class="control-row"><label for="exp2SinC">参数 c</label><output id="exp2SinCValue">1.0</output></div>
+                    <input id="exp2SinC" class="range" type="range" min="-3" max="3" step="0.1" value="1">
+                    <div class="control-actions">
+                      <button class="btn btn-primary btn-sm" id="exp2SinPlay"><span class="play-icon">▶</span> 播放</button>
+                      <button class="btn btn-ghost btn-sm" id="exp2SinReset">重置</button>
+                    </div>
+                    <div class="quick-btns">
+                      <button class="mini-btn" data-exp2-c="0">0</button>
+                      <button class="mini-btn" data-exp2-c="0.5">0.5</button>
+                      <button class="mini-btn" data-exp2-c="1">1</button>
+                      <button class="mini-btn" data-exp2-c="2">2</button>
+                      <button class="mini-btn" data-exp2-c="3">3</button>
+                      <button class="mini-btn" data-exp2-c="-2">−2</button>
+                    </div>
+                    <div class="readout-row">
+                      <div><span>c</span><b id="exp2SinReadC">1.0</b></div>
+                      <div><span>周期 T</span><b id="exp2SinReadT">2π</b></div>
+                      <div><span>振幅</span><b id="exp2SinReadAmp">1</b></div>
+                    </div>
+                  </div>
+                  <div class="note-box">
+                    <b>结论</b>
+                    <p>c ≠ 0 时，振幅为 1，周期为 2π/|c|；c &gt; 1 时图形横向压缩，0 &lt; c &lt; 1 时横向拉伸；c &lt; 0 时关于原点反射；c = 0 时退化为 y = 0。</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="exercise-card">
+              <div class="exercise-title-row">
+                <div><span class="ex-badge">习题 2</span><h4>比较 <span class="math-inline">f(x) = 1/(x<sup>2</sup> + 2x + c)</span> 在五个参数下的性态</h4></div>
+                <span class="answer-pill">c ≤ 1 时出现铅直渐近线</span>
+              </div>
+              <p class="exercise-text">当 <i>c</i> 取 −1, 0, 1, 2, 3 时，分别绘制函数在 [−5, 4] 上的图形并比较；从图上观察极值点、驻点、单调性、凹凸性以及渐近线。</p>
+              <div class="lab-card param-lab">
+                <div class="lab-workspace full">
+                  <div class="chart-card">
+                    <div class="chart-head">
+                      <div><span class="chart-kicker">PARAMETER c</span><h4>f(x) = 1/(x<sup>2</sup> + 2x + c)</h4></div>
+                      <div class="param-buttons" id="exp2ParamButtons">
+                        <button class="view-btn active" data-exp2-param="-1">c = −1</button>
+                        <button class="view-btn" data-exp2-param="0">c = 0</button>
+                        <button class="view-btn" data-exp2-param="1">c = 1</button>
+                        <button class="view-btn" data-exp2-param="2">c = 2</button>
+                        <button class="view-btn" data-exp2-param="3">c = 3</button>
+                      </div>
+                    </div>
+                    <canvas id="exp2ParamPlot" height="360" aria-label="参数 c 对应的函数图像"></canvas>
+                    <div class="chart-note">统一纵轴范围 [−4, 4]，便于比较不同 c 的渐近线与极值。虚线为渐近线。</div>
+                  </div>
+                  <div class="param-stats" id="exp2ParamStats"></div>
+                </div>
+              </div>
+              <div class="mini-param-grid">
+                <figure><canvas id="exp2ParamMini-m1" height="150" aria-label="c=-1 的函数"></canvas><figcaption>c = −1</figcaption></figure>
+                <figure><canvas id="exp2ParamMini-0" height="150" aria-label="c=0 的函数"></canvas><figcaption>c = 0</figcaption></figure>
+                <figure><canvas id="exp2ParamMini-1" height="150" aria-label="c=1 的函数"></canvas><figcaption>c = 1</figcaption></figure>
+                <figure><canvas id="exp2ParamMini-2" height="150" aria-label="c=2 的函数"></canvas><figcaption>c = 2</figcaption></figure>
+                <figure><canvas id="exp2ParamMini-3" height="150" aria-label="c=3 的函数"></canvas><figcaption>c = 3</figcaption></figure>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp2ParamTable">
+                  <thead><tr><th>c</th><th>渐近线</th><th>驻点 / 极值</th><th>单调性</th><th>凹凸性与拐点</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="answer-card">
+                <div class="answer-label">结论</div>
+                <p>所有情形都有水平渐近线 <b>y = 0</b>。当 <b>c &lt; 1</b> 时，分母有两个零点，出现两条铅直渐近线；<b>c = 1</b> 时在 x = −1 处有二重零点，出现一条铅直渐近线；<b>c &gt; 1</b> 时没有铅直渐近线。除 c = 1 外，x = −1 都是驻点与极大值点，极值为 1/(c − 1)。</p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 实验三 ==================== -->
+      <section class="page-section experiment-section" id="exp3">
+        <div class="exp-heading">
+          <div>
+            <div class="eyebrow"><span></span> EXPERIMENT 03</div>
+            <h2>方程的近似解</h2>
+            <p class="exp-lead">先用图形法圈定根所在的区间，再用二分法稳定缩小范围，最后用 Newton 迭代快速逼近。</p>
+          </div>
+          <div class="exp-index">
+            <span>原题页码</span><b>1 – 7</b>
+            <small>例 1–3 · 习题 1–2</small>
+          </div>
+        </div>
+
+        <div class="objective-grid">
+          <div class="objective"><span class="obj-icon">◎</span><div><b>实验目的</b><p>理解零点存在定理，掌握图形法、二分法和 Newton 迭代法。</p></div></div>
+          <div class="objective"><span class="obj-icon">◫</span><div><b>核心工具</b><p>函数图像、隔断区间、区间减半、切线迭代与误差估计。</p></div></div>
+          <div class="objective"><span class="obj-icon">⌘</span><div><b>对应命令</b><p>Plot、Module、Do、If、Solve、Break。</p></div></div>
+        </div>
+
+        <div class="tab-shell" data-tab-group="exp3">
+          <div class="tabbar" role="tablist" aria-label="实验三内容">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="exp3-graph"><span class="tab-no">例1</span> 图形法</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp3-bisect"><span class="tab-no">例2</span> 二分法</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp3-newton"><span class="tab-no">例3</span> Newton 法</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="exp3-ex"><span class="tab-no">习题</span> 答案与探究</button>
+          </div>
+
+          <!-- 图形法 -->
+          <article class="tab-panel active" id="exp3-graph" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 1 · 图形法</div>
+                <h3>逐级放大，圈定根的隔断区间</h3>
+                <div class="formula">
+                  <span class="formula-tag">方程</span>
+                  <span>4x<sup>3</sup> − 6x<sup>2</sup> + 3x − 2 = 0</span>
+                  <span class="formula-arrow">→</span>
+                  <span class="formula-result">误差 ≤ 10<sup>−4</sup></span>
+                </div>
+                <p class="lab-statement">令 <span class="math-inline">f(x) = 4x<sup>3</sup> − 6x<sup>2</sup> + 3x − 2</span>，由 f(1) = −1，f(2) = 12 知方程在 (1, 2) 内有解。每次把包含交点的子区间放大，直到区间长度不超过 10<sup>−4</sup>。</p>
+                <ul class="method-list">
+                  <li>第一层：由 [1, 2] 观察交点在 (1.2, 1.4) 内。</li>
+                  <li>第二层：取 [1.2, 1.3]，进一步确定更小的隔断区间。</li>
+                  <li>依次细化到 [1.2211, 1.2212]，从图上读得交点约 1.22112。</li>
+                  <li>隔断区间端点可以作为近似解，误差不超过区间长度。</li>
+                </ul>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 3-1 – 图 3-6</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>f[x_] := 4 x^3 - 6 x^2 + 3 x - 2;
+Plot[f[x], {x, 1, 2}]
+Plot[f[x], {x, 1.2, 1.3}, PlotRange -&gt; {-0.1, 0.1}]
+Plot[f[x], {x, 1.22, 1.23}, PlotRange -&gt; {-0.01, 0.01}]
+Plot[f[x], {x, 1.221, 1.222}, PlotRange -&gt; {-0.001, 0.001}]
+Plot[f[x], {x, 1.2211, 1.2212}, PlotRange -&gt; {-0.0001, 0.0001}]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">ZOOM IN</span><h4 id="exp3GraphTitle">f(x) 在 [1, 2] 上的图形</h4></div>
+                    <div class="mode-switch" id="exp3GraphModes">
+                      <button class="view-btn active" data-exp3-mode="ex1">例 1</button>
+                      <button class="view-btn" data-exp3-mode="exercise">习题 1</button>
+                    </div>
+                  </div>
+                  <canvas id="exp3GraphPlot" height="345" aria-label="图形法逐级放大"></canvas>
+                  <div class="chart-note" id="exp3GraphNote">当前隔断区间：<b id="exp3GraphInterval">[1, 2]</b>。点击“放大一级”继续细化。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="control-row"><label for="exp3GraphStage">放大层级</label><output id="exp3GraphStageValue">第 1 层</output></div>
+                  <input id="exp3GraphStage" class="range" type="range" min="0" max="4" step="1" value="0">
+                  <div class="control-actions">
+                    <button class="btn btn-primary btn-sm" id="exp3GraphNext"><span class="play-icon">▶</span> 放大一级</button>
+                    <button class="btn btn-ghost btn-sm" id="exp3GraphReset">重置</button>
+                  </div>
+                  <div class="readout-row">
+                    <div><span>f(a)</span><b id="exp3GraphReadFa">—</b></div>
+                    <div><span>f(b)</span><b id="exp3GraphReadFb">—</b></div>
+                    <div><span>端点符号</span><b id="exp3GraphReadSign">—</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-card">
+              <div class="data-head">
+                <div><span class="data-kicker">BRACKETING</span><h4>逐级放大记录</h4></div>
+                <p>区间长度与端点函数值帮助确认“根被夹在区间内”。</p>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp3GraphTable">
+                  <thead><tr><th>层级</th><th>区间</th><th>长度</th><th>f(a)</th><th>f(b)</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>结论：</b>不断放大后，交点被限制在 (1.22112, 1.22113) 内。取左端点 1.22112 作为近似解，它与精确解 1.221124785… 的误差约为 4.8 × 10<sup>−6</sup>，小于 10<sup>−4</sup>。</p>
+            </div>
+          </article>
+
+          <!-- 二分法 -->
+          <article class="tab-panel" id="exp3-bisect" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 2 · 二分法</div>
+                <h3>把含根区间不断减半</h3>
+                <p class="lab-statement">设 f 在 [a, b] 上连续且 f(a)f(b) &lt; 0。每次取中点 p，根据 f(a)f(p) 的符号保留含根的一半。区间长度变为原来的一半，直到小于给定容差。</p>
+                <div class="formula-stack">
+                  <div><span>p = (a + b) / 2</span></div>
+                  <div class="formula-small"><span>若 f(a)f(p) &lt; 0，则根在 [a, p]；否则在 [p, b]。</span></div>
+                  <div class="formula-small"><span>|b<sub>n</sub> − a<sub>n</sub>| = |b − a| / 2<sup>n</sup>。</span></div>
+                </div>
+                <p class="lab-statement">例 2 要求求 <span class="math-inline">4x<sup>3</sup> − 6x<sup>2</sup> + 3x − 2 = 0</span> 的近似解，误差不超过 10<sup>−6</sup>。原题从 [0, 2] 出发，迭代 21 次。</p>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 3-8 · 图 3-9</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>ErFenfa[f_, a0_, b0_, k0_, delta_] :=
+ Module[{p, a = a0, b = b0, k},
+  Do[p = (a + b)/2;
+    If[Abs[f /. x -&gt; p] == 0, Break[]];
+    If[(f /. x -&gt; a)*(f /. x -&gt; p) &lt; 0, b = p, a = p];
+    Print[N[p, 17], "    n=", k];
+    If[Abs[b - a] &lt; delta, Break[]];
+    If[k == k0, Print["fail"]], {k, k0}];
+  ];
+ErFenfa[4*x^3 - 6*x^2 + 3*x - 2, 0, 2, 30, 10^(-6)]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">BISECTION</span><h4>含根区间与中点</h4></div>
+                    <span class="chart-badge">f(a)f(b) &lt; 0</span>
+                  </div>
+                  <canvas id="exp3BisectPlot" height="300" aria-label="二分法函数图像"></canvas>
+                  <div class="chart-note" id="exp3BisectChartNote">红点为当前找到的根，虚线为区间端点。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="form-grid">
+                    <label>f(x)<input id="exp3BisectF" type="text" value="4x^3-6x^2+3x-2" spellcheck="false"></label>
+                    <label>a<input id="exp3BisectA" type="text" value="0"></label>
+                    <label>b<input id="exp3BisectB" type="text" value="2"></label>
+                    <label>容差 δ<input id="exp3BisectTol" type="text" value="1e-6"></label>
+                  </div>
+                  <div class="preset-row">
+                    <button class="mini-btn" data-bisect-preset="ex2">例 2</button>
+                    <button class="mini-btn" data-bisect-preset="ex1">习题 1（双根）</button>
+                    <button class="mini-btn" data-bisect-preset="ex2ex">习题 2</button>
+                  </div>
+                  <div class="control-actions">
+                    <button class="btn btn-primary btn-sm" id="exp3BisectRun">运行二分法</button>
+                    <button class="btn btn-ghost btn-sm" id="exp3BisectScan">扫描区间内全部根</button>
+                  </div>
+                  <div class="result-line" id="exp3BisectMessage">—</div>
+                  <div class="readout-row">
+                    <div><span>近似根</span><b id="exp3BisectRoot">—</b></div>
+                    <div><span>迭代次数</span><b id="exp3BisectIter">—</b></div>
+                    <div><span>区间长度</span><b id="exp3BisectWidth">—</b></div>
+                  </div>
+                  <div class="root-cards" id="exp3BisectCards"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-card">
+              <div class="data-head">
+                <div><span class="data-kicker">ITERATIONS</span><h4>迭代过程</h4></div>
+                <p>表格给出每次的中点 p、f(p) 与更新后的区间长度。原题例 2 共 21 次。</p>
+              </div>
+              <div class="table-wrap tall-table">
+                <table class="data-table" id="exp3BisectTable">
+                  <thead><tr><th>k</th><th>p<sub>k</sub></th><th>f(p<sub>k</sub>)</th><th>区间长度</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>提示：</b>二分法只要求函数连续且端点异号，稳定可靠但收敛较慢。若端点同号（如习题 1 在 [−1, 4] 上），需要先用图形法或扫描找到异号子区间，再分别二分。</p>
+            </div>
+          </article>
+
+          <!-- Newton -->
+          <article class="tab-panel" id="exp3-newton" role="tabpanel">
+            <div class="lab-card">
+              <div class="lab-copy">
+                <div class="lab-kicker">例 3 · Newton 迭代法</div>
+                <h3>用切线代替曲线，迭代逼近根</h3>
+                <p class="lab-statement">在满足 <span class="math-inline">f(a)f(b) &lt; 0</span>、<span class="math-inline">f′</span> 与 <span class="math-inline">f″</span> 在区间上保持定号的条件下，从满足 <span class="math-inline">f(x<sub>0</sub>)f″(x<sub>0</sub>) &gt; 0</span> 的端点出发，Newton 迭代二阶收敛。</p>
+                <div class="formula-stack">
+                  <div><span>x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>) / f′(x<sub>n</sub>)</span></div>
+                  <div class="formula-small"><span>x<sub>0</sub> = a（若 f(a)f″(a) &gt; 0），或 x<sub>0</sub> = b（若 f(b)f″(b) &gt; 0）。</span></div>
+                </div>
+                <p class="lab-statement">例 3 中区间取 [1, 2]，f(2)f″(2) &gt; 0，故取 x<sub>0</sub> = 2。原题迭代 5 次，得到 1.2211248173005456。</p>
+                <details class="code-details">
+                  <summary>原 Mathematica 程序 <span>图 3-13 · 图 3-14</span></summary>
+                  <div class="code-block"><button class="copy-btn" data-copy>复制</button><pre><code>Newton[f_, a_, b_, k0_, delta_] :=
+ Module[{m, df, x = x0, p, k},
+  df = D[f, x]; m = Min[{df /. x -&gt; a, df /. x -&gt; b}];
+  If[(f /. x -&gt; a)*(df /. x -&gt; a) &gt; 0, x0 = a, x0 = b];
+  Do[p = x0 - (f /. x -&gt; x0)/(df /. x -&gt; x0);
+    Print[N[p, 17], "    n=", k];
+    If[Abs[f /. x -&gt; p] &lt; m*delta, Break[]]; x0 = p,
+    {k, k0}];
+  Print[N[Abs[t - p], 20]]];
+Newton[4*x^3 - 6*x^2 + 3*x - 2, 1, 2, 10, 10^(-6)]</code></pre></div>
+                </details>
+              </div>
+
+              <div class="lab-workspace">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">NEWTON</span><h4>函数、切线迭代与根</h4></div>
+                    <span class="chart-badge" id="exp3NewtonBadge">x₀ = 2</span>
+                  </div>
+                  <canvas id="exp3NewtonPlot" height="300" aria-label="Newton 迭代函数图像"></canvas>
+                  <div class="chart-note">横轴上的小点表示各次迭代得到的 x<sub>k</sub>，红点为最终近似根。</div>
+                </div>
+                <div class="control-panel">
+                  <div class="form-grid">
+                    <label>f(x)<input id="exp3NewtonF" type="text" value="4x^3-6x^2+3x-2" spellcheck="false"></label>
+                    <label>f′(x)<input id="exp3NewtonDF" type="text" value="12x^2-12x+3" spellcheck="false"></label>
+                    <label>a<input id="exp3NewtonA" type="text" value="1"></label>
+                    <label>b<input id="exp3NewtonB" type="text" value="2"></label>
+                    <label>x₀<input id="exp3NewtonX0" type="text" value="2"></label>
+                    <label>容差 δ<input id="exp3NewtonTol" type="text" value="1e-6"></label>
+                  </div>
+                  <div class="preset-row">
+                    <button class="mini-btn" data-newton-preset="ex3">例 3</button>
+                    <button class="mini-btn" data-newton-preset="ex2">习题 2</button>
+                  </div>
+                  <div class="control-actions">
+                    <button class="btn btn-primary btn-sm" id="exp3NewtonRun">运行 Newton 迭代</button>
+                    <button class="btn btn-ghost btn-sm" id="exp3NewtonReset">重置例 3</button>
+                  </div>
+                  <div class="result-line" id="exp3NewtonMessage">—</div>
+                  <div class="readout-row">
+                    <div><span>近似根</span><b id="exp3NewtonRoot">—</b></div>
+                    <div><span>迭代次数</span><b id="exp3NewtonIter">—</b></div>
+                    <div><span>精度估计</span><b id="exp3NewtonErr">—</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-card">
+              <div class="data-head">
+                <div><span class="data-kicker">ITERATIONS</span><h4>Newton 迭代过程</h4></div>
+                <p>原题例 3 的迭代结果为 1.555555555555556, 1.315892069354673, 1.231705994544547, 1.221277062568979, 1.221124817300546。</p>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp3NewtonTable">
+                  <thead><tr><th>k</th><th>x<sub>k</sub></th><th>f(x<sub>k</sub>)</th><th>|x<sub>k</sub> − x<sub>k−1</sub>|</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="insight-band">
+              <span class="insight-icon">✦</span>
+              <p><b>结论：</b>Newton 法在根附近收敛很快。例 3 迭代 5 次后 |f(x<sub>5</sub>)| ≈ 2.01 × 10<sup>−7</sup>，小于 mδ = 3 × 10<sup>−6</sup>，满足误差要求；与二分法相比，迭代次数明显更少。</p>
+            </div>
+          </article>
+
+          <!-- 实验三 习题 -->
+          <article class="tab-panel" id="exp3-ex" role="tabpanel">
+            <div class="exercise-intro">
+              <div class="lab-kicker">习题 1–2 · 完整解答</div>
+              <h3>先图形定位，再选择算法</h3>
+              <p>两道习题正好对应“图形法 + 二分法”和“Newton 法”。注意：习题 1 在给定区间内有两个根，而且端点同号。</p>
+            </div>
+
+            <section class="exercise-card">
+              <div class="exercise-title-row">
+                <div><span class="ex-badge">习题 1</span><h4>用图形法和二分法求 <span class="math-inline">sin x + cos x = 0</span> 在 [−1, 4] 内的解</h4></div>
+                <span class="answer-pill">两个根：−π/4 与 3π/4</span>
+              </div>
+              <p class="exercise-text">要求误差小于 10<sup>−6</sup>。注意 sin(−1) + cos(−1) 与 sin 4 + cos 4 同号，因此不能直接在整个区间上二分，必须先用图形法把区间分成若干含根子区间。</p>
+              <div class="exercise-split">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">TWO ROOTS</span><h4>y = sin x + cos x，x ∈ [−1, 4]</h4></div>
+                    <span class="chart-badge">两个零点</span>
+                  </div>
+                  <canvas id="exp3Ex1AnswerPlot" height="300" aria-label="sin x + cos x 在 [-1,4] 上的两个零点"></canvas>
+                  <div class="chart-note">红点为两个零点。图像在 x = 0 附近由正变负，在 x = 2 附近由负变正。</div>
+                </div>
+                <div class="exercise-side">
+                  <div class="root-result-list">
+                    <div class="root-result"><span>左根</span><b>x₁ = −π/4 ≈ −0.7853981634</b><small>位于 (−1, 0) 内</small></div>
+                    <div class="root-result"><span>右根</span><b>x₂ = 3π/4 ≈ 2.3561944902</b><small>位于 (2, 3) 内</small></div>
+                  </div>
+                  <div class="note-box">
+                    <b>图形法</b>
+                    <p>由图像可直接读出两个交点分别位于 (−1, 0) 与 (2, 3)。由于 sin x + cos x = √2 sin(x + π/4)，令其为零得 x = −π/4 + kπ；落在 [−1, 4] 中的 k 为 0, 1。</p>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp3Ex1BisectTable">
+                  <thead><tr><th>根</th><th>二分区间</th><th>迭代次数</th><th>近似值</th><th>区间长度</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="answer-card">
+                <div class="answer-label">答案</div>
+                <p>两个根分别约为 <b>−0.7853981634</b> 和 <b>2.3561944902</b>。分别以 [−1, 0]、[0, 4] 为二分区间，迭代 20 次和 22 次后区间长度小于 10<sup>−6</sup>，满足精度要求。</p>
+              </div>
+              <button class="link-lab-btn" data-open-preset="bisect-ex1">在二分法实验中打开 <span>→</span></button>
+            </section>
+
+            <section class="exercise-card">
+              <div class="exercise-title-row">
+                <div><span class="ex-badge">习题 2</span><h4>用 Newton 迭代法求 <span class="math-inline">x<sup>2</sup> + √x − 3 = 0</span> 的近似解</h4></div>
+                <span class="answer-pill">x ≈ 1.3549778078</span>
+              </div>
+              <p class="exercise-text">要求误差不超过 10<sup>−6</sup>。与例 3 不同，这个函数的二阶导数恒为负，因此在 [1, 2] 上应选择左端点 x<sub>0</sub> = 1 作为迭代初值。</p>
+              <div class="exercise-split">
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <div><span class="chart-kicker">NEWTON</span><h4>y = x<sup>2</sup> + √x − 3，x ∈ [1, 2]</h4></div>
+                    <span class="chart-badge">唯一根</span>
+                  </div>
+                  <canvas id="exp3Ex2AnswerPlot" height="300" aria-label="x^2+sqrt(x)-3 在 [1,2] 上的根"></canvas>
+                  <div class="chart-note">f(1) = −1，f(2) ≈ 2.414；f′ &gt; 0，f″ &lt; 0。</div>
+                </div>
+                <div class="exercise-side">
+                  <div class="note-box">
+                    <b>初始值的选择</b>
+                    <p>f(1) = −1，f(2) = 1 + √2 ≈ 2.414，f″(x) = −1/(4x<sup>3/2</sup>) &lt; 0。由于 f(1)f″(1) &gt; 0，取 x<sub>0</sub> = 1；迭代公式为 x<sub>n+1</sub> = x<sub>n</sub> − (x<sub>n</sub><sup>2</sup> + √x<sub>n</sub> − 3)/(2x<sub>n</sub> + 1/(2√x<sub>n</sub>))。</p>
+                  </div>
+                  <div class="root-result-list">
+                    <div class="root-result"><span>3 次迭代</span><b>x₃ ≈ 1.3549779067</b><small>|f(x₃)| ≈ 3.1 × 10<sup>−7</sup>，已小于 10<sup>−6</sup></small></div>
+                    <div class="root-result"><span>精确值</span><b>x ≈ 1.35497780782942</b><small>误差约 9.9 × 10<sup>−8</sup>；再迭代一次更精确</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="exp3Ex2NewtonTable">
+                  <thead><tr><th>k</th><th>x<sub>k</sub></th><th>f(x<sub>k</sub>)</th><th>|x<sub>k</sub> − x<sub>k−1</sub>|</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="answer-card">
+                <div class="answer-label">答案</div>
+                <p>取 x<sub>0</sub> = 1，Newton 迭代 3 次即满足精度要求，得到 <b>x ≈ 1.3549779067</b>；继续迭代可得 <b>x ≈ 1.3549778078</b>。该根对应的精确误差小于 10<sup>−6</sup>。</p>
+              </div>
+              <button class="link-lab-btn" data-open-preset="newton-ex2">在 Newton 实验中打开 <span>→</span></button>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 实验报告 ==================== -->
+      <section class="page-section report-section" id="report">
+        <div class="section-heading">
+          <div class="eyebrow"><span></span> LAB REPORT</div>
+          <h2>实验报告生成器</h2>
+          <p>自动汇总三个实验的例题结果、六道习题答案与网站使用说明。填写个人信息后，可打印、另存为 PDF，或下载 Word 版。</p>
+        </div>
+
+        <div class="answer-overview">
+          <div><span>1.1</span><b>lim (1+1/n)<sup>n</sup> = e</b><small>重要极限</small></div>
+          <div><span>1.2</span><b>lim y<sub>n</sub> = 2</b><small>递推数列</small></div>
+          <div><span>2.1</span><b>T = 2π/|c|</b><small>振幅不变</small></div>
+          <div><span>2.2</span><b>c ≤ 1：铅直渐近线</b><small>五个参数比较</small></div>
+          <div><span>3.1</span><b>两个根</b><small>−π/4，3π/4</small></div>
+          <div><span>3.2</span><b>x ≈ 1.354977808</b><small>Newton 法</small></div>
+        </div>
+
+        <div class="report-toolbar no-print">
+          <div class="report-fields">
+            <label>姓名<input id="reportName" type="text" placeholder="请填写" autocomplete="name"></label>
+            <label>学号<input id="reportId" type="text" placeholder="请填写" autocomplete="off"></label>
+            <label>班级<input id="reportClass" type="text" placeholder="请填写" autocomplete="off"></label>
+            <label>日期<input id="reportDate" type="date"></label>
+          </div>
+          <div class="report-actions">
+            <button class="btn btn-primary" id="printReport">打印 / 导出 PDF</button>
+            <button class="btn btn-ghost" id="downloadDoc">下载 Word (.doc)</button>
+          </div>
+        </div>
+
+        <div class="report-paper" id="reportPaper">
+          <div id="reportContent">
+            <p class="loading-note">正在生成报告内容…</p>
+          </div>
+        </div>
+        <p class="report-tip no-print">提示：浏览器打印对话框中选择“另存为 PDF”，即可得到排版好的 PDF 报告。Word 文件为可编辑的 .doc 网页格式。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span class="brand-mark small">∑</span>
+        <span>数学实验 · 交互式实验平台</span>
+      </div>
+      <p>依据《数学实验》整理 · 所有计算均在本地浏览器完成</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
+
